@@ -1,11 +1,17 @@
 package exemplo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 
 @Entity
@@ -20,6 +26,33 @@ public class Pessoa {
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "endereco_id")
 	private Endereco endereco;
+	
+	@ManyToOne
+	@JoinColumn(name = "departamento_id")
+	private Departamento departamento;
+	
+	@ManyToMany
+	@JoinTable(
+		joinColumns = @JoinColumn(name = "pessoa_id"),
+		inverseJoinColumns = @JoinColumn(name = "projeto_id")
+	)
+	private List<Projeto> projetos = new ArrayList<>();
+	
+	public List<Projeto> getProjetos() {
+		return projetos;
+	}
+	
+	public void setProjetos(List<Projeto> projetos) {
+		this.projetos = projetos;
+	}
+
+	public Departamento getDepartamento() {
+		return departamento;
+	}
+	
+	public void setDepartamento(Departamento departamento) {
+		this.departamento = departamento;
+	}
 	
 	public Endereco getEndereco() {
 		return endereco;
